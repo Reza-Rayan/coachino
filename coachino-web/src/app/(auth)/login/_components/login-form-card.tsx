@@ -79,7 +79,6 @@ export function LoginFormCard({
     const router = useRouter();
     const searchParams = useSearchParams();
     const {user, accessToken, _hasHydrated, setAuth} = useAuthStore();
-
     const redirectTarget = searchParams.get('redirect');
     const isCoach = selectedRole === 'COACH';
 
