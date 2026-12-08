@@ -7,10 +7,11 @@ import {LayoutDashboard, LogIn, Menu, Sparkles, UserCheck, X} from 'lucide-react
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
 import {ThemeToggle} from '@/components/shared/theme-toggle';
-import {useAuthStore, type UserRole} from '@/stores/auth.store';
+import {useAuthStore} from '@/stores/auth.store';
 import {cn} from '@/lib/utils';
 import {PublicDesktopNav} from './public-desktop-nav';
 import {PublicMobileMenu} from './public-mobile-menu';
+import {UserRole} from "@/types/user.types";
 
 const ROLE_DASHBOARD_MAP: Record<UserRole, string> = {
     ADMIN: '/admin',

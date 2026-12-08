@@ -17,7 +17,7 @@ export function CoachBookingSidebar({
                                     }: CoachBookingSidebarProps) {
     const copy = COACH_PROFILE_CONTENT.sidebar;
 
-    const numericPrice = selectedPlan ? Number(selectedPlan.price) : 0;
+    const numericPrice = selectedPlan ? Number(selectedPlan.priceToman) : 0;
     const hasValidPrice = !Number.isNaN(numericPrice) && numericPrice > 0;
 
     const checkoutHref = selectedPlan

@@ -14,8 +14,8 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ThemeToggle } from '@/components/shared/theme-toggle';
 import { PUBLIC_NAV_LINKS } from '@/constants/menu-items';
-import type { UserRole } from '@/stores/auth.store';
 import { cn } from '@/lib/utils';
+import {UserRole} from "@/types/user.types";
 
 interface PublicMobileMenuProps {
     open: boolean;

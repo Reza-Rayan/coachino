@@ -26,7 +26,7 @@ function getStartingPrice(coach: PublicCoachListItem): number | null {
     if (plans.length === 0) return null;
 
     const prices = plans
-        .map((p) => Number(p.price))
+        .map((p) => Number(p.priceToman))
         .filter((price) => !Number.isNaN(price) && price > 0);
 
     if (prices.length === 0) return null;

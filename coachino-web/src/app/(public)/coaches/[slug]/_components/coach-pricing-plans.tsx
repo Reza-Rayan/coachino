@@ -77,7 +77,7 @@ export function CoachPricingPlans({
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {plans.map((plan, idx) => {
                         const isSelected = selectedPlanIndex === idx;
-                        const numericPrice = Number(plan.price);
+                        const numericPrice = Number(plan.priceToman);
                         const hasValidPrice = !Number.isNaN(numericPrice) && numericPrice > 0;
                         const features =
                             Array.isArray(plan.features) && plan.features.length > 0

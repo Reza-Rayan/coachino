@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api-client';
-import type { CoachingPlan } from './plan.service';
+import {CoachingPlan} from "@/types/plan.types";
 
 interface ApiResponse<T> {
     success: boolean;

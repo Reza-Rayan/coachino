@@ -25,7 +25,7 @@ const PAGE_LIMIT = 9;
 function getMinPlanPrice(coach: PublicCoachListItem): number {
     const plans = Array.isArray(coach.pricingPlans) ? coach.pricingPlans : [];
     const validPrices = plans
-        .map((p) => Number(p.price))
+        .map((p) => Number(p.priceToman))
         .filter((price) => !Number.isNaN(price) && price > 0);
     return validPrices.length > 0 ? Math.min(...validPrices) : Number.MAX_SAFE_INTEGER;
 }

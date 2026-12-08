@@ -2,7 +2,9 @@
 
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import type { User } from '@/types/user.types';
+import type { User, UserRole } from '@/types/user.types';
+
+export type { UserRole };
 
 function normalizeUserPayload(raw: unknown): User | null {
     if (!raw || typeof raw !== 'object') return null;
@@ -28,6 +30,8 @@ interface AuthState {
     accessToken: string | null;
     refreshToken: string | null;
     isAuthenticated: boolean;
+    _hasHydrated: boolean;
+    setHasHydrated: (state: boolean) => void;
     setAuth: (payload: {
         user: User | unknown;
         accessToken: string;
@@ -46,6 +50,9 @@ export const useAuthStore = create<AuthState>()(
             accessToken: null,
             refreshToken: null,
             isAuthenticated: false,
+            _hasHydrated: false,
+
+            setHasHydrated: (state) => set({ _hasHydrated: state }),
 
             setAuth: ({ user, accessToken, refreshToken = null }) => {
                 const cleanUser = normalizeUserPayload(user);
@@ -96,6 +103,9 @@ export const useAuthStore = create<AuthState>()(
         {
             name: 'coachino-auth',
             storage: createJSONStorage(() => localStorage),
+            onRehydrateStorage: () => (state) => {
+                state?.setHasHydrated(true);
+            },
             partialize: (state) => {
                 const cleanUser = normalizeUserPayload(state.user);
                 return {

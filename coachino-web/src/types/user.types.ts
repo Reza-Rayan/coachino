@@ -13,6 +13,8 @@ export interface PricingPlan {
     priceToman: number;
     includesDiet: boolean;
     includesWorkout: boolean;
+    features?: string[];
+    description?:string;
 }
 
 export type CoachPricingPlan = PricingPlan;
